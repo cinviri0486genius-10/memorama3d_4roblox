@@ -1,0 +1,361 @@
+:root {
+    --bg-studio: #1a1a1d;
+    --panel-dark: #232328;
+    --border-studio: #3c3c44;
+    --roblox-blue: #00a2ff;
+    --roblox-blue-hover: #0082cc;
+    --lua-accent: #4ec9b0;
+    --text-main: #cccccc;
+    --card-back: #2d2d34;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-studio);
+    background-image: radial-gradient(circle at top center, #252836 0%, var(--bg-studio) 70%);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Barra superior estilo Roblox Studio */
+.studio-toolbar {
+    background: linear-gradient(90deg, #1f2029 0%, #25252d 50%, #1f2029 100%);
+    border-bottom: 2px solid var(--roblox-blue);
+    box-shadow: 0 4px 20px rgba(0, 162, 255, 0.2);
+    padding: 14px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    perspective: 800px;
+}
+
+/* Contenedor 3D del Logo y Título */
+.logo-3d-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+/* Ícono estilo Roblox girando en 3D */
+.studio-cube {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, #00d2ff, #0066ff);
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 15px rgba(0, 162, 255, 0.7);
+    animation: spinStudioIcon 6s ease-in-out infinite;
+    transform-style: preserve-3d;
+}
+
+.cube-inner {
+    width: 11px;
+    height: 11px;
+    background-color: var(--panel-dark);
+    border-radius: 2px;
+}
+
+/* Título Principal en 3D y Colores Vibrantes */
+.title-3d {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.55rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    transform-style: preserve-3d;
+    animation: floatTitle3D 4s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.logo-3d-wrapper:hover .title-3d {
+    transform: rotateY(12deg) rotateX(8deg) scale(1.05);
+}
+
+.roblox-text {
+    background: linear-gradient(90deg, #00e5ff, #00a2ff, #a855f7, #00e5ff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* Extrusión y resplandor 3D */
+    filter: drop-shadow(0 2px 0 #004c99)
+            drop-shadow(0 4px 0 #003366)
+            drop-shadow(0 6px 10px rgba(0, 162, 255, 0.5));
+    animation: shineGradient 4s linear infinite;
+}
+
+/* Insignia LUA 3D flotante */
+.lua-badge-3d {
+    background: linear-gradient(135deg, #00f5a0 0%, #00d9f5 100%);
+    color: #0f172a;
+    font-family: 'Consolas', monospace;
+    font-size: 0.95rem;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 6px;
+    box-shadow: 0 3px 0 #008c7a,
+                0 6px 15px rgba(0, 245, 160, 0.5);
+    transform: translateZ(25px) rotate(-4deg);
+    animation: badgePulse3D 3s ease-in-out infinite;
+}
+
+/* Keyframes de las animaciones 3D */
+@keyframes floatTitle3D {
+    0%, 100% {
+        transform: rotateX(6deg) rotateY(-6deg) translateY(0px);
+    }
+    50% {
+        transform: rotateX(-6deg) rotateY(6deg) translateY(-3px);
+    }
+}
+
+@keyframes spinStudioIcon {
+    0%, 100% {
+        transform: rotateZ(15deg) rotateY(0deg);
+    }
+    50% {
+        transform: rotateZ(15deg) rotateY(180deg);
+    }
+}
+
+@keyframes badgePulse3D {
+    0%, 100% {
+        transform: translateZ(25px) rotate(-4deg) scale(1);
+    }
+    50% {
+        transform: translateZ(35px) rotate(3deg) scale(1.08);
+    }
+}
+
+@keyframes shineGradient {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* Panel de estadísticas */
+.stats-panel {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stat-box {
+    background: var(--bg-studio);
+    padding: 6px 12px;
+    border: 1px solid var(--border-studio);
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.stat-box .value {
+    color: var(--lua-accent);
+    font-weight: bold;
+    font-family: 'Consolas', monospace;
+    margin-left: 5px;
+}
+
+.studio-btn {
+    background: linear-gradient(135deg, #00a2ff, #0077cc);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #004c80;
+    transition: transform 0.1s, filter 0.2s;
+}
+
+.studio-btn:hover {
+    filter: brightness(1.15);
+}
+
+.studio-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #004c80;
+}
+
+/* Área 3D del juego */
+.viewport {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 15px;
+    perspective: 1400px;
+}
+
+/* Tablero 8x5 para 40 cartas */
+.board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 12px;
+    max-width: 1120px;
+    width: 100%;
+    transform: rotateX(7deg);
+    transform-style: preserve-3d;
+}
+
+/* Cartas 3D */
+.card {
+    aspect-ratio: 3 / 3.6;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    cursor: pointer;
+}
+
+.card:hover:not(.flipped):not(.matched) {
+    transform: translateY(-5px) rotateX(4deg);
+}
+
+.card.flipped, .card.matched {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 6px;
+    text-align: center;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--border-studio);
+    user-select: none;
+}
+
+/* Reverso de la carta (estilo bloque/stud de Roblox) */
+.card-front {
+    background-color: var(--card-back);
+    background-image: radial-gradient(#3e3e48 20%, transparent 20%),
+                      radial-gradient(#3e3e48 20%, transparent 20%);
+    background-position: 0 0, 12px 12px;
+    background-size: 24px 24px;
+}
+
+.card-front::after {
+    content: "STUDIO";
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.3);
+    font-weight: bold;
+    background: var(--panel-dark);
+    padding: 3px 6px;
+    border-radius: 3px;
+}
+
+/* Frente de la carta */
+.card-back {
+    background-color: #1b1b20;
+    transform: rotateY(180deg);
+    border-color: var(--roblox-blue);
+}
+
+.card.matched .card-back {
+    border-color: #00f5a0;
+    box-shadow: 0 0 14px rgba(0, 245, 160, 0.5);
+}
+
+.card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 4px;
+}
+
+.card-title {
+    font-family: 'Consolas', monospace;
+    font-size: 0.78rem;
+    font-weight: bold;
+    color: #569cd6;
+    word-break: break-word;
+}
+
+.card-desc {
+    font-size: 0.62rem;
+    color: #9cdcfe;
+    margin-top: 3px;
+    line-height: 1.1;
+}
+
+/* Modal de Victoria */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: var(--panel-dark);
+    border: 2px solid var(--roblox-blue);
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+.modal-content h2 {
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.modal-content p {
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+    .board {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+    }
+    .card-desc {
+        display: none;
+    }
+}
+
+@media (max-width: 550px) {
+    .title-3d {
+        font-size: 1.2rem;
+    }
+    .board {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+    }
+    .card-icon {
+        font-size: 1.4rem;
+    }
+    .card-title {
+        font-size: 0.65rem;
+    }
+}

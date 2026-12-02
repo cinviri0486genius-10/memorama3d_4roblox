@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Studio & Lua - Memorama 3D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="studio-toolbar">
+        <div class="logo-3d-wrapper">
+            <div class="studio-cube">
+                <div class="cube-inner"></div>
+            </div>
+            <h1 class="title-3d">
+                <span class="roblox-text">ROBLOX STUDIO</span>
+                <span class="lua-badge-3d">LUA 3D</span>
+            </h1>
+        </div>
+
+        <div class="stats-panel">
+            <div class="stat-box">
+                <span class="label">Movimientos:</span>
+                <span id="moves" class="value">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="label">Pares:</span>
+                <span id="pairs" class="value">0 / 20</span>
+            </div>
+            <button id="restart-btn" class="studio-btn">▶ Reiniciar Test</button>
+        </div>
+    </header>
+
+    <main class="viewport">
+        <div id="game-board" class="board"></div>
+    </main>
+
+    <!-- Modal de Victoria -->
+    <div id="win-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>✅ ¡Script Compilado con Éxito!</h2>
+            <p>Has emparejado los 20 elementos de Roblox Studio y Lua.</p>
+            <p>Total de movimientos: <strong id="final-moves">0</strong></p>
+            <button id="play-again-btn" class="studio-btn">Jugar de Nuevo</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
